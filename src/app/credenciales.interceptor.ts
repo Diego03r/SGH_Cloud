@@ -1,4 +1,3 @@
-
 import {
   HttpInterceptorFn,
   HttpResponse
@@ -60,7 +59,7 @@ export const credencialesInterceptor: HttpInterceptorFn =
   (req, next) => {
 
     const servidorApi =
-      `http://${window.location.hostname}:8000`;
+      'https://sgh-api-gateway.onrender.com';
 
     if (!req.url.startsWith(servidorApi + '/api/')) {
       return next(req);

@@ -249,7 +249,7 @@ export class App implements OnDestroy {
   // ==========================================
 
   private readonly servidorApi =
-    `http://${window.location.hostname}:8000`;
+    'https://sgh-api-gateway.onrender.com';
 
   private readonly apiPacientes =
     `${this.servidorApi}/api/pacientes`;
