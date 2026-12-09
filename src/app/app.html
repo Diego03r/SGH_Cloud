@@ -1267,6 +1267,17 @@
             de atención hospitalaria.
           </p>
 
+          <div class="triaje-aviso">
+            <strong>Clasificación de prioridades</strong>
+            <ul style="margin: 10px 0 0; padding-left: 22px; line-height: 1.8;">
+              <li>🔴 <strong>Rojo — Triage I:</strong> Atención inmediata</li>
+              <li>🟠 <strong>Naranja — Triage II:</strong> Muy urgente</li>
+              <li>🟡 <strong>Amarillo — Triage III:</strong> Urgente</li>
+              <li>🟢 <strong>Verde — Triage IV:</strong> Poco urgente</li>
+              <li>🔵 <strong>Azul — Triage V:</strong> No urgente</li>
+            </ul>
+          </div>
+
           @if (tienePermiso('triaje', 'registrar')) {
 
             <h3>Registrar evaluación de triage</h3>
@@ -1305,11 +1316,11 @@
                 required>
 
                 <option value="">Seleccione una prioridad</option>
-                <option value="Rojo">Rojo</option>
-                <option value="Naranja">Naranja</option>
-                <option value="Amarillo">Amarillo</option>
-                <option value="Verde">Verde</option>
-                <option value="Azul">Azul</option>
+                <option value="Rojo">🔴 Rojo — Triage I — Atención inmediata</option>
+                <option value="Naranja">🟠 Naranja — Triage II — Muy urgente</option>
+                <option value="Amarillo">🟡 Amarillo — Triage III — Urgente</option>
+                <option value="Verde">🟢 Verde — Triage IV — Poco urgente</option>
+                <option value="Azul">🔵 Azul — Triage V — No urgente</option>
 
               </select>
 
@@ -1394,14 +1405,21 @@
                 </div>
 
                 <span
-                  class="triaje-prioridad"
+                  class="triaje-prioridad" style="white-space: normal; overflow-wrap: anywhere;"
                   [class.prioridad-rojo]="triaje.prioridad === 'Rojo'"
                   [class.prioridad-naranja]="triaje.prioridad === 'Naranja'"
                   [class.prioridad-amarillo]="triaje.prioridad === 'Amarillo'"
                   [class.prioridad-verde]="triaje.prioridad === 'Verde'"
                   [class.prioridad-azul]="triaje.prioridad === 'Azul'">
 
-                  {{ triaje.prioridad }}
+                  @switch (triaje.prioridad) {
+                    @case ('Rojo') { Rojo — Triage I — Atención inmediata }
+                    @case ('Naranja') { Naranja — Triage II — Muy urgente }
+                    @case ('Amarillo') { Amarillo — Triage III — Urgente }
+                    @case ('Verde') { Verde — Triage IV — Poco urgente }
+                    @case ('Azul') { Azul — Triage V — No urgente }
+                    @default { {{ triaje.prioridad }} }
+                  }
 
                 </span>
 
